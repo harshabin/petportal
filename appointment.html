@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Portal - Book Appointment</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --secondary: #4DAAF8;
+      --accent: #FF6584;
+      --dark: #2D3748;
+      --light: #F7FAFC;
+      --success: #48BB78;
+      --warning: #ED8936;
+      --danger: #F56565;
+      --gray: #A0AEC0;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: #F8F9FA;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header Styles */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 80px 0 60px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      clip-path: ellipse(100% 100% at 50% 0%);
+      margin-bottom: -30px;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1534361960057-19889db9621e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    
+    header h1 {
+      font-size: 3.2em;
+      margin-bottom: 15px;
+      position: relative;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    header p {
+      font-size: 1.2em;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      opacity: 0.9;
+    }
+    
+    /* Main Content Styles */
+    .main-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 40px;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    .card h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 2em;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .card h2::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    
+    /* Contact Info Styles */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+    }
+    
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    
+    .contact-text h3 {
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+    
+    .contact-text p {
+      color: var(--gray);
+    }
+    
+    /* Business Hours */
+    .hours-container {
+      margin-top: 30px;
+    }
+    
+    .hours-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .hours-item:last-child {
+      border-bottom: none;
+    }
+    
+    .hours-day {
+      font-weight: 500;
+      color: var(--dark);
+    }
+    
+    .hours-time {
+      color: var(--gray);
+    }
+    
+    /* Appointment Form Styles */
+    .form-group {
+      margin-bottom: 25px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--dark);
+      font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+      outline: none;
+    }
+    
+    /* Time Slots */
+    .slot-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+    
+    .time-slot {
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+    
+    .time-slot.available {
+      background-color: rgba(76, 175, 80, 0.1);
+      color: var(--success);
+      border: 1px solid rgba(76, 175, 80, 0.3);
+    }
+    
+    .time-slot.booked {
+      background-color: rgba(245, 101, 101, 0.1);
+      color: var(--danger);
+      border: 1px solid rgba(245, 101, 101, 0.3);
+      cursor: not-allowed;
+    }
+    
+    .time-slot.selected {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.05);
+    }
+    
+    .time-slot.holiday {
+      background-color: rgba(237, 137, 54, 0.1);
+      color: var(--warning);
+      border: 1px solid rgba(237, 137, 54, 0.3);
+      cursor: not-allowed;
+      grid-column: 1 / -1;
+    }
+    
+    /* Submit Button */
+    .submit-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 16px 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+    }
+    
+    /* Map Styles */
+    .map-container {
+      margin: 60px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      height: 400px;
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    /* Admin Dashboard */
+    .admin-header {
+      background: linear-gradient(135deg, #2D3748, #1A202C);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .admin-nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .admin-nav button {
+      padding: 12px 20px;
+      background: white;
+      color: var(--dark);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .admin-nav button:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .admin-nav button.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .appointment-item {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .appointment-item:hover {
+      transform: translateY(-3px);
+    }
+    
+    .appointment-meta {
+      display: flex;
+      align-items: center;
+    }
+    
+    .appointment-avatar {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 15px;
+      font-size: 1.2em;
+    }
+    
+    .appointment-details h4 {
+      margin-bottom: 5px;
+    }
+    
+    .appointment-details p {
+      color: var(--gray);
+      font-size: 0.9em;
+    }
+    
+    .appointment-actions button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-left: 10px;
+    }
+    
+    .btn-confirm {
+      background: var(--success);
+      color: white;
+    }
+    
+    .btn-cancel {
+      background: var(--danger);
+      color: white;
+    }
+    
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+    
+    .status-pending {
+      background: rgba(237, 137, 54, 0.1);
+      color: var(--warning);
+    }
+    
+    .status-confirmed {
+      background: rgba(72, 187, 120, 0.1);
+      color: var(--success);
+    }
+    
+    .status-cancelled {
+      background: rgba(245, 101, 101, 0.1);
+      color: var(--danger);
+    }
+    
+    /* Admin Login Styles */
+    .login-container {
+      max-width: 500px;
+      margin: 50px auto;
+      padding: 40px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--primary);
+    }
+    
+    .login-error {
+      color: var(--danger);
+      margin-bottom: 15px;
+      text-align: center;
+      font-weight: 500;
+    }
+    
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      header {
+        padding: 60px 0 40px;
+      }
+      
+      header h1 {
+        font-size: 2.4em;
+      }
+      
+      .slot-container {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      }
+      
+      .appointment-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .appointment-actions {
+        margin-top: 15px;
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Add this right after the <body> tag in every HTML file -->
+<header class="petneeds-header">
+  <div class="container">
+      <nav class="petneeds-nav">
+          <a href="index.html">Home</a>
+          <a href="services.html">Services</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="appointment.html" class="book-now-btn">Book Now</a>
+      </nav>
+  </div>
+</header>
+
+<!-- Add this CSS to your existing stylesheet -->
+<style>
+  .petneeds-header {
+      background: white;
+      padding: 15px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  .petneeds-nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+  }
+  
+  .petneeds-nav a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 16px;
+      transition: color 0.3s;
+  }
+  
+  .petneeds-nav a:hover {
+      color: #4CAF50; /* Your primary color */
+  }
+  
+  .book-now-btn {
+      background: #4CAF50; /* Your primary color */
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+  }
+  
+  .book-now-btn:hover {
+      background: #3e8e41; /* Darker shade */
+      transform: translateY(-2px);
+  }
+</style>
+  <!-- Check if admin login page is needed -->
+  <div id="adminLoginPage" style="display:none;">
+    <div class="login-container">
+      <h2><i class="fas fa-user-shield"></i> Admin Login</h2>
+      <div id="loginError" class="login-error"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" required>
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required>
+        </div>
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Appointment Page -->
+  <div id="userAppointmentPage">
+    <!-- Header Section -->
+    <header>
+      <div class="container">
+        <h1>Schedule Your Pet's Visit</h1>
+        <p>Book an appointment with our caring professionals for your furry friends</p>
+        <button id="adminAccessBtn" style="position:absolute; top:20px; right:20px; background:white; color:var(--dark); border:none; padding:8px 15px; border-radius:20px; cursor:pointer;">
+          <i class="fas fa-user-shield"></i> Admin
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container main-content">
+      <div class="contact-grid">
+        <!-- Contact Information Card -->
+        <div class="card">
+          <h2>Our Information</h2>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-text">
+              <h3>Address</h3>
+              <p>pet care services<br>bommanahalli ,Bangalore, 560068</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-text">
+              <h3>Phone</h3>
+              <p>7483554960</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-text">
+              <h3>Email</h3>
+              <p>info@petservices.com</p>
+            </div>
+          </div>
+          
+          <div class="hours-container">
+            <h3>Business Hours</h3>
+            <div class="hours-item">
+              <span class="hours-day">Monday - Friday</span>
+              <span class="hours-time">9:00 AM - 6:00 PM</span>
+            </div>
+            <div class="hours-item">
+              <span class="hours-day">Saturday</span>
+              <span class="hours-time">10:00 AM - 4:00 PM</span>
+            </div>
+            <div class="hours-item">
+              <span class="hours-day">Sunday</span>
+              <span class="hours-time">Closed</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Appointment Form Card -->
+        <div class="card">
+          <h2>Book an Appointment</h2>
+          <form id="appointmentForm">
+            <div class="form-group">
+              <label for="petName">Pet Name</label>
+              <input type="text" id="petName" name="petName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="ownerName">Owner Name</label>
+              <input type="text" id="ownerName" name="ownerName" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="grooming">Grooming</option>
+                <option value="boarding">Boarding</option>
+                <option value="daycare">Daycare</option>
+                <option value="vet-checkup">Veterinary Checkup</option>
+                <option value="training">Training</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="appointmentDate">Appointment Date</label>
+              <input type="date" id="appointmentDate" name="date" required>
+            </div>
+            
+            <div class="form-group">
+              <label>Available Time Slots</label>
+              <div class="slot-container" id="timeSlots">
+                <!-- Time slots will be generated here -->
+              </div>
+              <input type="hidden" id="selectedSlot" name="timeSlot" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="notes">Special Instructions</label>
+              <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-calendar-check"></i> Confirm Appointment
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- Map Section -->
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.016068592054!2d77.62257831482136!3d12.89944599090039!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae14fb6c5d65eb%3A0x1c3d9925d2e7f3e3!2sThe%20Oxford%20College%20of%20Engineering!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard (hidden by default) -->
+  <div class="container" id="adminDashboard" style="display:none; margin-top: 60px;">
+    <div class="admin-header">
+      <h1><i class="fas fa-paw"></i> Paws & Care Admin Dashboard</h1>
+      <p>Manage appointments, schedules, and holiday closures</p>
+      <button id="logoutBtn" style="background:var(--danger); color:white; border:none; padding:8px 15px; border-radius:20px; cursor:pointer; margin-top:15px;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+    
+    <div class="admin-nav">
+      <button class="active" onclick="showAdminSection('appointments')">
+        <i class="fas fa-calendar-alt"></i> Appointments
+      </button>
+      <button onclick="showAdminSection('schedule')">
+        <i class="fas fa-clock"></i> Schedule
+      </button>
+      <button onclick="showAdminSection('holidays')">
+        <i class="fas fa-umbrella-beach"></i> Holidays
+      </button>
+    </div>
+    
+    <div id="appointmentsSection">
+      <div class="card">
+        <h2>All Appointments</h2>
+        <div id="appointmentList">
+          <!-- Appointments will be loaded here -->
+        </div>
+      </div>
+    </div>
+    
+    <div id="scheduleSection" style="display:none;">
+      <div class="card">
+        <h2>Weekly Schedule</h2>
+        <!-- Schedule management would go here -->
+      </div>
+    </div>
+    
+    <div id="holidaysSection" style="display:none;">
+      <div class="card">
+        <h2>Holiday Management</h2>
+        <!-- Holiday management would go here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =============================================
+    // Shared Data Storage (LocalStorage)
+    // =============================================
+    
+    // Initialize appointments array if not exists
+    if (!localStorage.getItem('petPortalAppointments')) {
+      localStorage.setItem('petPortalAppointments', JSON.stringify([]));
+    }
+    
+    // Admin credentials (in real app, this should be server-side)
+    const ADMIN_CREDENTIALS = {
+      username: "admin",
+      password: "admin123"
+    };
+    
+    // Business hours configuration
+    const businessHours = {
+      weekdays: { start: 9, end: 18, interval: 30 }, // 9AM-6PM, 30min intervals
+      saturday: { start: 10, end: 16, interval: 30 }, // 10AM-4PM
+      sunday: null // Closed
+    };
+    
+    // Sample holidays
+    const holidays = [
+      '2023-12-25', // Christmas
+      '2024-01-01', // New Year's
+      '2024-01-26'  // Republic Day
+    ];
+    
+    // =============================================
+    // User Appointment Functionality
+    // =============================================
+    
+    // Set minimum date to today
+    const today = new Date();
+    const dateStr = today.toISOString().split('T')[0];
+    document.getElementById('appointmentDate').min = dateStr;
+    
+    // Generate time slots when date changes
+    document.getElementById('appointmentDate').addEventListener('change', function() {
+      generateTimeSlots(this.value);
+    });
+    
+    // Initial slot generation
+    generateTimeSlots(dateStr);
+    
+    function generateTimeSlots(dateString) {
+      const date = new Date(dateString);
+      const dayOfWeek = date.getDay(); // 0=Sunday
+      const slotsContainer = document.getElementById('timeSlots');
+      slotsContainer.innerHTML = '';
+      document.getElementById('selectedSlot').value = '';
+      
+      // Get all appointments to check booked slots
+      const allAppointments = JSON.parse(localStorage.getItem('petPortalAppointments')) || [];
+      const bookedSlots = allAppointments
+        .filter(appt => appt.date === dateString)
+        .map(appt => appt.timeSlot);
+      
+      // Check for holidays
+      if (holidays.includes(dateString)) {
+        const holidaySlot = document.createElement('div');
+        holidaySlot.className = 'time-slot holiday';
+        holidaySlot.innerHTML = '<i class="fas fa-umbrella-beach"></i> Holiday Closure';
+        slotsContainer.appendChild(holidaySlot);
+        return;
+      }
+      
+      // Check if Sunday (closed)
+      if (dayOfWeek === 0) {
+        const sundaySlot = document.createElement('div');
+        sundaySlot.className = 'time-slot holiday';
+        sundaySlot.innerHTML = '<i class="fas fa-calendar-times"></i> Closed on Sunday';
+        slotsContainer.appendChild(sundaySlot);
+        return;
+      }
+      
+      // Get hours for this day
+      const hours = dayOfWeek === 6 ? businessHours.saturday : businessHours.weekdays;
+      if (!hours) return;
+      
+      // Generate time slots
+      for (let hour = hours.start; hour < hours.end; hour++) {
+        for (let minute = 0; minute < 60; minute += hours.interval) {
+          const timeString = `${hour > 12 ? hour - 12 : hour}:${minute === 0 ? '00' : minute} ${hour >= 12 ? 'PM' : 'AM'}`;
+          const isBooked = bookedSlots.includes(timeString);
+          
+          const slot = document.createElement('div');
+          slot.className = `time-slot ${isBooked ? 'booked' : 'available'}`;
+          slot.textContent = timeString;
+          
+          if (!isBooked) {
+            slot.addEventListener('click', function() {
+              document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+              this.classList.add('selected');
+              document.getElementById('selectedSlot').value = timeString;
+            });
+          }
+          
+          slotsContainer.appendChild(slot);
+        }
+      }
+    }
+    
+    // Form submission
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = {
+        id: Date.now(), // Unique ID
+        petName: this.elements.petName.value,
+        ownerName: this.elements.ownerName.value,
+        phone: this.elements.phone.value,
+        service: this.elements.service.value,
+        date: this.elements.date.value,
+        timeSlot: this.elements.timeSlot.value,
+        notes: this.elements.notes.value,
+        status: "pending",
+        createdAt: new Date().toISOString()
+      };
+      
+      // Save to localStorage
+      const appointments = JSON.parse(localStorage.getItem('petPortalAppointments')) || [];
+      appointments.push(formData);
+      localStorage.setItem('petPortalAppointments', JSON.stringify(appointments));
+      
+      // Show confirmation
+      const confirmation = `
+        <div style="text-align:center; padding:20px;">
+          <div style="font-size:4em; color:var(--success); margin-bottom:20px;">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2 style="color:var(--primary); margin-bottom:15px;">Appointment Confirmed!</h2>
+          <p style="margin-bottom:10px;">Thank you, ${formData.ownerName}!</p>
+          <p style="margin-bottom:20px;">We've scheduled ${formData.petName}'s ${formData.service} for:</p>
+          <div style="background:rgba(108, 99, 255, 0.1); padding:15px; border-radius:8px; display:inline-block; margin-bottom:25px;">
+            <div style="font-size:1.5em; font-weight:600; color:var(--primary);">${formData.date}</div>
+            <div style="font-size:1.2em;">${formData.timeSlot}</div>
+          </div>
+          <p>We'll contact you at ${formData.phone} if we have any questions.</p>
+        </div>
+      `;
+      
+      // Replace form with confirmation
+      this.parentElement.innerHTML = confirmation;
+    });
+    
+    // =============================================
+    // Admin Functionality
+    // =============================================
+    
+    // Admin access button
+    document.getElementById('adminAccessBtn').addEventListener('click', function() {
+      // Check if already logged in
+      if (localStorage.getItem('adminLoggedIn') === 'true') {
+        showAdminDashboard();
+      } else {
+        showAdminLogin();
+      }
+    });
+    
+    // Show admin login page
+    function showAdminLogin() {
+      document.getElementById('userAppointmentPage').style.display = 'none';
+      document.getElementById('adminLoginPage').style.display = 'block';
+      document.getElementById('adminDashboard').style.display = 'none';
+    }
+    
+    // Show admin dashboard
+    function showAdminDashboard() {
+      document.getElementById('userAppointmentPage').style.display = 'none';
+      document.getElementById('adminLoginPage').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+      loadAdminData();
+    }
+    
+    // Show user appointment page
+    function showUserAppointmentPage() {
+      document.getElementById('userAppointmentPage').style.display = 'block';
+      document.getElementById('adminLoginPage').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'none';
+    }
+    
+    // Admin login form
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('adminUsername').value;
+      const password = document.getElementById('adminPassword').value;
+      const errorElement = document.getElementById('loginError');
+      
+      if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+        localStorage.setItem('adminLoggedIn', 'true');
+        showAdminDashboard();
+      } else {
+        errorElement.textContent = 'Invalid username or password';
+      }
+    });
+    
+    // Logout button
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+      localStorage.removeItem('adminLoggedIn');
+      showUserAppointmentPage();
+    });
+    
+    // Admin section navigation
+    function showAdminSection(section) {
+      document.querySelectorAll('.admin-nav button').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      document.getElementById('appointmentsSection').style.display = 'none';
+      document.getElementById('scheduleSection').style.display = 'none';
+      document.getElementById('holidaysSection').style.display = 'none';
+      document.getElementById(`${section}Section`).style.display = 'block';
+    }
+    
+    // Load admin data
+    function loadAdminData() {
+      const appointments = JSON.parse(localStorage.getItem('petPortalAppointments')) || [];
+      const appointmentList = document.getElementById('appointmentList');
+      appointmentList.innerHTML = '';
+      
+      if (appointments.length === 0) {
+        appointmentList.innerHTML = '<p>No appointments found</p>';
+        return;
+      }
+      
+      // Sort by date (newest first)
+      appointments.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      
+      appointments.forEach(appt => {
+        const firstLetter = appt.ownerName.charAt(0).toUpperCase();
+        const statusClass = `status-${appt.status}`;
+        const statusText = appt.status.charAt(0).toUpperCase() + appt.status.slice(1);
+        
+        const item = document.createElement('div');
+        item.className = 'appointment-item';
+        item.innerHTML = `
+          <div class="appointment-meta">
+            <div class="appointment-avatar">${firstLetter}</div>
+            <div class="appointment-details">
+              <h4>${appt.ownerName} - ${appt.petName}</h4>
+              <p>${appt.service} on ${appt.date} at ${appt.timeSlot}</p>
+              <p>${appt.phone} • ${appt.notes || 'No notes'}</p>
+            </div>
+          </div>
+          <div class="appointment-actions">
+            <span class="status-badge ${statusClass}">${statusText}</span>
+            ${appt.status === 'pending' ? `
+              <button class="btn-confirm" onclick="updateAppointmentStatus(${appt.id}, 'confirmed')">
+                <i class="fas fa-check"></i> Confirm
+              </button>
+              <button class="btn-cancel" onclick="updateAppointmentStatus(${appt.id}, 'cancelled')">
+                <i class="fas fa-times"></i> Cancel
+              </button>
+            ` : ''}
+            <button class="btn-cancel" onclick="deleteAppointment(${appt.id})">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </div>
+        `;
+        appointmentList.appendChild(item);
+      });
+    }
+    
+    // Update appointment status
+    function updateAppointmentStatus(id, status) {
+      const appointments = JSON.parse(localStorage.getItem('petPortalAppointments')) || [];
+      const index = appointments.findIndex(appt => appt.id == id);
+      
+      if (index !== -1) {
+        appointments[index].status = status;
+        localStorage.setItem('petPortalAppointments', JSON.stringify(appointments));
+        loadAdminData();
+      }
+    }
+    
+    // Delete appointment
+    function deleteAppointment(id) {
+      if (confirm('Are you sure you want to delete this appointment?')) {
+        const appointments = JSON.parse(localStorage.getItem('petPortalAppointments')) || [];
+        const filtered = appointments.filter(appt => appt.id != id);
+        localStorage.setItem('petPortalAppointments', JSON.stringify(filtered));
+        loadAdminData();
+      }
+    }
+    
+    // Check if admin is already logged in
+    if (localStorage.getItem('adminLoggedIn') === 'true') {
+      showAdminDashboard();
+    } else {
+      showUserAppointmentPage();
+    }
+  </script>
+</body>
+</html>

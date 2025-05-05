@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Pet Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* General Body Styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header Styling */
+    header {
+      background: linear-gradient(135deg, #56cfe1, #48a9c5);
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1534361960057-19889db9621e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    header h1 {
+      font-size: 3.5em;
+      margin: 0;
+      position: relative;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    header p {
+      font-size: 1.2em;
+      max-width: 800px;
+      margin: 20px auto 0;
+      position: relative;
+    }
+
+    /* Main Content Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* About Section with Background Image */
+    #about {
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      margin: 40px 0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #about::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1586671267731-da2cf3ceeb80?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+      z-index: -1;
+    }
+
+    #about::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    #about h2 {
+      font-size: 2.8em;
+      color: white;
+      margin-bottom: 30px;
+      position: relative;
+      display: inline-block;
+    }
+
+    #about h2::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: #56cfe1;
+    }
+
+    #about p {
+      font-size: 1.2em;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      color: #f0f0f0;
+      position: relative;
+    }
+
+    /* Mission Section */
+    .mission {
+      background-color: #f0f8fa;
+      padding: 60px 20px;
+      margin: 40px 0;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .mission h3 {
+      font-size: 2em;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    /* Values Section with Background Image */
+    .values-section {
+      position: relative;
+      padding: 80px 20px;
+      margin: 60px 0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .values-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://images.unsplash.com/photo-1551298370-9d3d53740c72?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+      z-index: -1;
+    }
+
+    .values-section::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(44, 62, 80, 0.85);
+      z-index: -1;
+    }
+
+    .values-section h3 {
+      font-size: 2.8em;
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .values-section h3::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: #56cfe1;
+    }
+
+    .values {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .value-card {
+      flex: 1 1 300px;
+      max-width: 350px;
+      margin: 20px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .value-icon {
+      font-size: 3em;
+      color: #56cfe1;
+      margin-bottom: 20px;
+    }
+
+    .value-card h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .value-card p {
+      color: #555;
+    }
+
+    /* Team Section */
+    .team {
+      margin: 80px 0;
+    }
+
+    .team h3 {
+      font-size: 2em;
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 40px;
+    }
+
+    .team-members {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .team-member {
+      text-align: center;
+      max-width: 250px;
+    }
+
+    .member-icon {
+      width: 120px;
+      height: 120px;
+      background: #56cfe1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 3em;
+    }
+
+    .team-member h4 {
+      font-size: 1.3em;
+      color: #2c3e50;
+      margin: 10px 0;
+    }
+
+    .team-member p {
+      color: #777;
+    }
+
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(135deg, #56cfe1, #48a9c5);
+      padding: 60px 20px;
+      text-align: center;
+      color: white;
+      border-radius: 10px;
+      margin: 60px 0;
+    }
+
+    .cta h3 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: white;
+      color: #56cfe1;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Contact Section */
+    #contact {
+      display: none;
+      background-color: white;
+      padding: 60px 20px;
+      margin: 40px 0;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    #contact h3 {
+      font-size: 2em;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-info {
+      flex: 1 1 300px;
+      padding: 20px;
+    }
+
+    .contact-info h4 {
+      color: #2c3e50;
+      font-size: 1.5em;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      margin-bottom: 15px;
+    }
+
+    .contact-info i {
+      color: #56cfe1;
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .contact-form {
+      flex: 1 1 300px;
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .form-group textarea {
+      height: 150px;
+    }
+
+    .submit-btn {
+      background: #56cfe1;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: #48a9c5;
+    }
+
+    /* Footer Section */
+    footer {
+      background-color: #2c3e50;
+      color: white;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 1em;
+    }
+
+    .social-links {
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.5em;
+      margin: 0 10px;
+      transition: color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #56cfe1;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.5em;
+      }
+      
+      .values {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      #about {
+        padding: 60px 20px;
+      }
+      
+      .values-section {
+        padding: 60px 20px;
+      }
+      
+      .values-section h3 {
+        font-size: 2.2em;
+      }
+      
+      .contact-container {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Add this right after the <body> tag in every HTML file -->
+  <header class="petneeds-header">
+    <div class="container">
+        <nav class="petneeds-nav">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="appointment.html" class="book-now-btn">Book Now</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Add this CSS to your existing stylesheet -->
+<style>
+    .petneeds-header {
+        background: white;
+        padding: 15px 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .petneeds-nav {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+    
+    .petneeds-nav a {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 16px;
+        transition: color 0.3s;
+    }
+    
+    .petneeds-nav a:hover {
+        color: #4CAF50; /* Your primary color */
+    }
+    
+    .book-now-btn {
+        background: #4CAF50; /* Your primary color */
+        color: white !important;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+    }
+    
+    .book-now-btn:hover {
+        background: #3e8e41; /* Darker shade */
+        transform: translateY(-2px);
+    }
+</style>
+  <header>
+    <h1>About Our Pet Care Services</h1>
+    <p>Dedicated to providing exceptional care for your furry family members since 2010</p>
+  </header>
+
+  <div class="container">
+    <!-- About Section with Background Image -->
+    <section id="about">
+      <h2>Our Story</h2>
+      <p>
+        Founded in 2010, Pet Services began as a small local pet care provider with a big heart. 
+        What started as a passion project has grown into the area's most trusted pet care service, 
+        thanks to our commitment to excellence and genuine love for animals.
+      </p>
+      <p>
+        Today, we're proud to serve thousands of happy pets and their owners with our comprehensive 
+        range of services including grooming, boarding, daycare, and specialized care.
+      </p>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+      <h3>Our Mission</h3>
+      <p>
+        To create a safe, loving, and stimulating environment where pets can thrive while their owners are away. 
+        We believe every pet deserves personalized attention and care tailored to their unique personality and needs.
+      </p>
+    </section>
+
+    <!-- Values Section with Background Image -->
+    <section class="values-section">
+      <h3>Our Core Values</h3>
+      <div class="values">
+        <div class="value-card">
+          <div class="value-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Compassion</h3>
+          <p>We treat every pet with the same love and care we'd give our own. Their comfort and happiness are our top priorities.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Safety</h3>
+          <p>Our facilities and procedures are designed to ensure your pet's safety at all times, with trained staff always on site.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Excellence</h3>
+          <p>We continuously improve our services and facilities to provide the best possible experience for you and your pet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team">
+      <h3>Meet Our Leadership Team</h3>
+      <div class="team-members">
+        <div class="team-member">
+          <div class="member-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Oru</h4>
+          <p>Founder & CEO</p>
+          <p>15+ years in pet care</p>
+        </div>
+        <div class="team-member">
+          <div class="member-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Monisha</h4>
+          <p>Head of Operations</p>
+          <p>Certified Veterinary Technician</p>
+        </div>
+        <div class="team-member">
+          <div class="member-icon">
+            <i class="fas fa-user"></i>
+          </div>
+          <h4>Taru</h4>
+          <p>Lead Groomer</p>
+          <p>Specialist in breed-specific grooming</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <h3>Ready to Experience the Pet Services Difference?</h3>
+      <p>Schedule a visit to our facility or book an appointment today!</p>
+      <button class="cta-btn" onclick="showContactForm()">Contact Us</button>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h3>Get In Touch</h3>
+      <div class="contact-container">
+        <div class="contact-info">
+          <h4>Contact Information</h4>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Pet Care Lane, Anytown, USA</p>
+          <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+          <p><i class="fas fa-envelope"></i> info@petservices.com</p>
+          <p><i class="fas fa-clock"></i> Monday - Friday: 9:00 AM - 6:00 PM</p>
+          <p><i class="fas fa-clock"></i> Saturday: 10:00 AM - 4:00 PM</p>
+          <p><i class="fas fa-clock"></i> Sunday: Closed</p>
+        </div>
+        <div class="contact-form">
+          <h4>Send Us a Message</h4>
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="social-links">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-yelp"></i></a>
+    </div>
+    <p>&copy; 2025 Pet Services. All Rights Reserved.</p>
+    <p>123 Pet Care Lane, Anytown, USA</p>
+  </footer>
+
+  <script>
+    function showContactForm() {
+      const contactSection = document.getElementById('contact');
+      contactSection.style.display = 'block';
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+      
+      // Change the button to a link that goes to the contact section
+      const ctaBtn = document.querySelector('.cta-btn');
+      ctaBtn.textContent = 'View Contact Info';
+      ctaBtn.onclick = function() {
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      };
+    }
+
+    // Form submission handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your message! We will get back to you soon.');
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

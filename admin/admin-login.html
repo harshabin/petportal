@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>Admin Login</h2>
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit">Login</button>
+            <div id="loginError" class="error-message" style="color:red; margin-top:10px;"></div>
+        </form>
+    </div>
+    <script src="js/admin-auth.js"></script>
+    <!-- Add this right before </body> in admin-login.html -->
+<script>
+    document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get values
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value;
+        
+        // Hardcoded credentials (replace with real auth later)
+        if (username === "admin" && password === "admin123") {
+            // 1. Store login state
+            localStorage.setItem('adminLoggedIn', 'true');
+            
+            // 2. Redirect to dashboard
+            window.location.href = "admin-dashboard.html";
+        } else {
+            // 3. Show error (add this element above your form)
+            const errorDiv = document.createElement('div');
+            errorDiv.style.color = "red";
+            errorDiv.textContent = "Invalid credentials!";
+            
+            // Remove previous error if exists
+            const oldError = document.querySelector('.login-error');
+            if (oldError) oldError.remove();
+            
+            // Add new error
+            errorDiv.className = "login-error";
+            this.prepend(errorDiv);
+            
+            // 4. Clear only password field (keeps username)
+            document.getElementById('password').value = "";
+        }
+    });
+    </script>
+</body>
+</html>
